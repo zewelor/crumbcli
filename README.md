@@ -44,12 +44,14 @@ crumbcli --browser brave-origin --profile-dir "$HOME/custom-browser-profile/Defa
 
 Application code and tests live in [cmd/crumbcli](cmd/crumbcli/). To install from a checkout, run `go install ./cmd/crumbcli`.
 
+Install the golangci-lint release pinned in [.tool-versions](.tool-versions) and put it on `PATH`. With mise, run `mise install golangci-lint` and use `mise exec -- just ci` to select the pinned version without shell activation.
+
 ```sh
 just hooks
 just ci
 just dist
 ```
 
-`just ci` runs formatting, vet, race tests, vulnerability analysis, binary E2E and module verification. Python 3 E2E exercises all four adapters against a synthetic Chromium SQLite profile with plaintext values; `artifacts/e2e.json` contains scenario results only. Fixtures do not prove live Brave/Chrome keyring compatibility or upstream session validity.
+`just ci` runs formatting, vet, `just lint`, race tests, vulnerability analysis, binary E2E and module verification. Python 3 E2E exercises all four adapters against a synthetic Chromium SQLite profile with plaintext values; `artifacts/e2e.json` contains scenario results only. Fixtures do not prove live Brave/Chrome keyring compatibility or upstream session validity.
 
 `just dist` builds Linux amd64/arm64 archives and checksums. Hooks run fast checks before commit and the full gate before push. GitHub CI uploads build artifacts; pushing a `vMAJOR.MINOR.PATCH` tag publishes verified archives. [Renovate](.github/renovate.json) can automerge GitHub Actions updates after CI; other dependencies require review. `crumbcli --help` and `crumbcli version` require no profile. Local agent skills are described in [AGENTS.md](AGENTS.md).
