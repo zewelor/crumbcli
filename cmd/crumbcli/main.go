@@ -60,7 +60,7 @@ func (a application) run(args []string, out, errOut io.Writer) int {
 	fs.Func("name", "selected cookie name (repeatable)", func(value string) error { filters.Names = append(filters.Names, value); return nil })
 	fs.Usage = func() {}
 	if err := fs.Parse(args); err != nil {
-		if err == flag.ErrHelp {
+		if errors.Is(err, flag.ErrHelp) {
 			fmt.Fprint(out, usage)
 			return 0
 		}
