@@ -12,6 +12,9 @@ fmt-check:
 vet:
     go vet ./...
 
+lint:
+    golangci-lint run ./...
+
 test:
     go test -race -timeout 60s ./...
 
@@ -24,7 +27,7 @@ build:
 e2e: build
     python3 scripts/e2e.py --binary bin/crumbcli --output artifacts/e2e.json
 
-ci: fmt-check vet test vuln e2e
+ci: fmt-check vet lint test vuln e2e
     go mod verify
 
 dist:
