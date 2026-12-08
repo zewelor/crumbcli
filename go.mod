@@ -1,6 +1,6 @@
 module github.com/zewelor/crumbcli
 
-go 1.27.4
+go 1.27.5
 
 require github.com/browserutils/kooky v0.2.10
 
